@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <script>
 // theme before first paint: "auto" follows the phone, "light" / "dark" are the user's choice
-try { var th = JSON.parse(localStorage.getItem("ddp.theme") || '"auto"'); th = { light: "neve", dark: "meia-noite" }[th] || th; if (!/^(auto|neve|areia|lavanda|meia-noite|grafite|oceano|ametista)$/.test(th)) th = "auto"; document.documentElement.dataset.theme = th; } catch (e) { document.documentElement.dataset.theme = "auto"; }
+try { var th = JSON.parse(localStorage.getItem("ddp.theme") || '"auto"'); th = { light: "neve", dark: "meia-noite" }[th] || th; if (!/^(auto|neve|areia|lavanda|meia-noite|grafite|oceano|ametista|natal|noite-natal)$/.test(th)) th = "auto"; document.documentElement.dataset.theme = th; } catch (e) { document.documentElement.dataset.theme = "auto"; }
 </script>
 <title>NutriLente</title>
 <style>
@@ -25,6 +25,8 @@ try { var th = JSON.parse(localStorage.getItem("ddp.theme") || '"auto"'); th = {
 :root[data-theme="grafite"] { --paper: #000000; --card: #101010; --ink: #F2F2F2; --muted: #9A9A9A; --line: #262626; --soft: #1B1B1B; --accent: #A3E635; --accent-ink: #0B1400; --hi: #FACC15; --prot: #F08A74; --carb: #F2BE5C; --fat: #6CB2E6; --danger: #F07A6E; --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 28px rgba(0, 0, 0, .35); color-scheme: dark; }
 :root[data-theme="oceano"] { --paper: #06161F; --card: #0D2230; --ink: #E3F4FA; --muted: #86A9B8; --line: #1B3747; --soft: #12303F; --accent: #22D3EE; --accent-ink: #03222C; --hi: #FBBF24; --prot: #F08A74; --carb: #F2BE5C; --fat: #6CB2E6; --danger: #F07A6E; --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 28px rgba(0, 0, 0, .35); color-scheme: dark; }
 :root[data-theme="ametista"] { --paper: #120D1F; --card: #1C1530; --ink: #EFE9FB; --muted: #A79CC2; --line: #2E2547; --soft: #241B3B; --accent: #C084FC; --accent-ink: #1A0F2E; --hi: #FBBF24; --prot: #F08A74; --carb: #F2BE5C; --fat: #6CB2E6; --danger: #F07A6E; --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 28px rgba(0, 0, 0, .35); color-scheme: dark; }
+:root[data-theme="natal"] { --paper: #FBF5EA; --card: #FFFFFF; --ink: #1F2D22; --muted: #5F6B54; --line: #E5DCC8; --soft: #F2EBDC; --accent: #1C6B45; --accent-ink: #FFFFFF; --hi: #D4A017; --prot: #D25843; --carb: #E9A93A; --fat: #3E7FA6; --danger: #A3271E; --shadow: 0 1px 2px rgba(60, 40, 20, .06), 0 8px 28px rgba(60, 40, 20, .10); color-scheme: light; }
+:root[data-theme="noite-natal"] { --paper: #0B1710; --card: #122019; --ink: #F2ECDD; --muted: #A3B8A5; --line: #253D2E; --soft: #1A2E22; --accent: #F26A4B; --accent-ink: #3B1006; --hi: #F2B705; --prot: #F08A74; --carb: #F2BE5C; --fat: #6CB2E6; --danger: #F07A6E; --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 28px rgba(0, 0, 0, .35); color-scheme: dark; }
 @media (prefers-color-scheme: dark) {
   :root[data-theme="auto"] { --paper: #0B1220; --card: #131C2E; --ink: #E6EDF7; --muted: #8A9BB4; --line: #22304A; --soft: #1A2438; --accent: #34D399; --accent-ink: #05261A; --hi: #FBBF24; --prot: #F08A74; --carb: #F2BE5C; --fat: #6CB2E6; --danger: #F07A6E; --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 28px rgba(0, 0, 0, .35); color-scheme: dark; }
 }
@@ -882,16 +884,90 @@ button, .food, .tab, .add-btn, .goal-opt, .chip-btn { position: relative; overfl
 .add-btn { width: 34px; height: 34px; font-size: 22px; background: var(--soft); color: var(--ink); }
 .again-day { margin: 12px 0 4px; }
 .sec-head h2 { font-size: 18px; }
+
+/* ===== Christmas themes + visual refresh — at the end of the style so it wins the cascade over the "v2 look" and "modern look 1.0.50" sections ===== */
+/* snow: hidden by default; falls only on the Christmas themes, behind the cards and above the background */
+.snow { display: none; }
+:root[data-theme="natal"] .snow, :root[data-theme="noite-natal"] .snow { display: block; position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.snow i { position: absolute; top: -4vh; width: var(--s, 6px); height: var(--s, 6px); border-radius: 50%; background: #fff; box-shadow: 0 0 6px rgba(255, 255, 255, .55); opacity: .8; animation: snowfall var(--t, 10s) linear infinite; animation-delay: var(--d, 0s); }
+@keyframes snowfall { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(var(--sw, 12px), 112vh, 0); } }
+/* the body background would paint over the negative-z snow: keep html's paper and let the snow show through */
+:root[data-theme="natal"] body, :root[data-theme="noite-natal"] body { background: transparent; }
+:root[data-theme="natal"] .snow i { box-shadow: 0 1px 3px rgba(31, 45, 34, .3); opacity: .6; }
+/* candy-cane ribbon: the top of the calories card and the top edge of the bottom bar */
+.summary { position: relative; }
+:root[data-theme="natal"] .summary::before, :root[data-theme="natal"] .dock::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: repeating-linear-gradient(45deg, #C93A22 0 9px, #FFF9F0 9px 18px); }
+:root[data-theme="noite-natal"] .summary::before, :root[data-theme="noite-natal"] .dock::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: repeating-linear-gradient(45deg, #E4593F 0 9px, #F6E8D8 9px 18px); }
+/* the card ribbon is inset so it stays inside the 24px rounded corners, like a candy stick */
+:root[data-theme="natal"] .summary::before, :root[data-theme="noite-natal"] .summary::before { left: 24px; right: 24px; border-radius: 999px; }
+/* the dock ribbon sits under the tabs and the camera FAB, above the dock background */
+:root[data-theme="natal"] .dock::before, :root[data-theme="noite-natal"] .dock::before { z-index: -1; }
+/* festive accents: snowflakes on the section titles, on the date eyebrow and a little tree on the brand */
+:root[data-theme="natal"] .sec-head h2::after, :root[data-theme="noite-natal"] .sec-head h2::after { content: " ❄"; font-size: .7em; opacity: .55; }
+:root[data-theme="natal"] .hello small::before, :root[data-theme="noite-natal"] .hello small::before { content: "❄ "; opacity: .8; }
+:root[data-theme="natal"] .brand h1::after, :root[data-theme="noite-natal"] .brand h1::after { content: " 🎄"; font-size: .62em; }
+:root[data-theme="natal"] .ring::before, :root[data-theme="noite-natal"] .ring::before { opacity: .5; }
+:root[data-theme="natal"] .mbar .bar, :root[data-theme="noite-natal"] .mbar .bar { box-shadow: inset 0 1px 2px color-mix(in srgb, var(--ink) 12%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--hi) 35%, transparent); }
+/* header: the brand (logo + title + tagline) is the top row, the greeting sits below it */
+.head-top { flex-wrap: wrap; row-gap: 12px; align-items: center; }
+.brand { display: flex; align-items: center; gap: 11px; flex: 1 1 auto; min-width: 0; }
+.brand .logo { width: 42px; height: 42px; filter: drop-shadow(0 3px 8px rgba(15, 61, 46, .28)); }
+.brand .bt { min-width: 0; }
+.brand h1 { font-size: 22px; line-height: 1.1; white-space: nowrap; }
+.brand p { display: block; margin: 2px 0 0; font-size: 12px; color: var(--muted); line-height: 1.3; }
+.head-btns { order: 2; margin-left: auto; }
+.hello { order: 3; flex: 1 1 100%; }
+.icon-btn { width: 44px; height: 44px; border: 1px solid var(--line); background: var(--card); border-radius: 50%; box-shadow: 0 2px 8px rgba(16, 22, 18, .07); }
+.icon-btn:hover { transform: translateY(-1px); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); box-shadow: 0 4px 12px rgba(16, 22, 18, .13); }
+/* cards: soft shadows, rounder corners, a whisper of gradient */
+.card, .week, details.settings { box-shadow: var(--shadow); border-radius: 24px; }
+.card { background: linear-gradient(180deg, color-mix(in srgb, var(--card) 92%, var(--soft)) 0%, var(--card) 46%); }
+.meals { border-radius: 24px; box-shadow: var(--shadow); }
+.q-btn { box-shadow: var(--shadow); }
+.idea-btn { box-shadow: 0 8px 22px color-mix(in srgb, var(--hi) 30%, transparent); }
+/* section titles get a little accent brushstroke */
+.sec-head h2::before, .sum-head h2::before { content: ""; display: inline-block; width: 20px; height: 6px; border-radius: 999px; margin-right: 8px; vertical-align: .1em; background: linear-gradient(90deg, var(--accent), var(--hi)); }
+/* calories ring: green→gold halo, bigger number, soft glow while the day is within the goal */
+.ring::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; background: conic-gradient(from 0deg, var(--accent), var(--hi), var(--accent)); filter: blur(9px); opacity: .3; }
+.ring svg { position: relative; z-index: 1; }
+.ring-c { z-index: 2; }
+.ring-c b { font-size: 34px; }
+.ring-c:not(.over) b { text-shadow: 0 0 16px color-mix(in srgb, var(--hi) 38%, transparent); }
+/* macro bars: taller, glossy caps, gentle grow-in */
+.mbar .bar { height: 10px; box-shadow: inset 0 1px 2px color-mix(in srgb, var(--ink) 12%, transparent); }
+.mbar .bar i { box-shadow: inset 0 2px 2px rgba(255, 255, 255, .28), inset 0 -1px 2px rgba(0, 0, 0, .14); animation: bargrow .55s cubic-bezier(.25, .9, .3, 1); }
+@keyframes bargrow { from { width: 0; } }
+/* buttons: gradient primaries and livelier hover/active */
+.btn-primary { background: linear-gradient(135deg, color-mix(in srgb, var(--hi) 82%, #fff), var(--hi)); color: #1B1600; box-shadow: 0 4px 14px color-mix(in srgb, var(--hi) 32%, transparent); }
+.btn-accent { background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 85%, #fff), var(--accent)); }
+.btn:hover:not(:disabled) { filter: brightness(1.06); }
+.btn:active:not(:disabled) { filter: brightness(.96); }
+/* bottom bar: the active tab becomes a soft pill */
+.dock .tab { margin: 0 5px; border-radius: 999px; }
+.dock .tab[aria-current="page"] { background: color-mix(in srgb, var(--accent) 13%, transparent); }
+/* empty day: a friendly dashed card instead of six bare rows */
+.empty-day { margin: 10px 0 12px; padding: 24px 18px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; border: 1.5px dashed var(--line); border-radius: 24px; background: color-mix(in srgb, var(--card) 55%, transparent); }
+.empty-day .ed-ic { font-size: 40px; line-height: 1.15; margin-bottom: 2px; }
+.empty-day b { font-size: 16px; }
+.empty-day p { margin: 0; max-width: 320px; font-size: 13px; color: var(--muted); line-height: 1.45; }
+/* Christmas theme cards: the little tree in the preview and the December badge */
+.th-prev .th-x1 { position: absolute; right: 6px; top: 5px; font-size: 13px; line-height: 1; }
+.th-xmas { display: none; }
+html[data-xmas] .th-card[data-theme-set="natal"] .th-xmas { display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; margin: 2px 4px 4px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; color: #14532D; background: linear-gradient(120deg, #D9F2E3, #F7E8B8); border: 1px solid rgba(28, 107, 69, .3); }
+@media (prefers-reduced-motion: reduce) { .snow { display: none !important; } .mbar .bar i { animation: none !important; } }
 </style>
 </head>
 <body data-tab="hoje">
+<div class="snow" aria-hidden="true"><i style="left:3%;--s:6px;--t:11s;--d:-1s;--sw:12px"></i><i style="left:11%;--s:4px;--t:9s;--d:-5s;--sw:-14px"></i><i style="left:19%;--s:8px;--t:13s;--d:-2s;--sw:10px"></i><i style="left:27%;--s:5px;--t:10s;--d:-7s;--sw:-10px"></i><i style="left:35%;--s:6px;--t:12s;--d:-4s;--sw:14px"></i><i style="left:43%;--s:9px;--t:14s;--d:-6s;--sw:-12px"></i><i style="left:51%;--s:4px;--t:8.5s;--d:-3s;--sw:12px"></i><i style="left:59%;--s:7px;--t:11.5s;--d:-8s;--sw:-10px"></i><i style="left:67%;--s:5px;--t:9.5s;--d:-1.5s;--sw:10px"></i><i style="left:75%;--s:8px;--t:13.5s;--d:-5.5s;--sw:-14px"></i><i style="left:83%;--s:4px;--t:10.5s;--d:-2.5s;--sw:12px"></i><i style="left:91%;--s:6px;--t:12.5s;--d:-6.5s;--sw:14px"></i><i style="left:7%;--s:5px;--t:10s;--d:-9s;--sw:-12px"></i><i style="left:47%;--s:7px;--t:15s;--d:-4.5s;--sw:10px"></i><i style="left:87%;--s:6px;--t:9s;--d:-7.5s;--sw:-10px"></i></div>
 <div class="wrap">
   <header data-tab="hoje comer progresso perfil">
     <div class="head-top">
       <div class="brand">
         <svg class="logo" viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" rx="26" fill="#0F3D2E"/><path d="M26,39v-7a6,6 0 0 1 6,-6h7M69,26h7a6,6 0 0 1 6,6v7M82,69v7a6,6 0 0 1 -6,6h-7M39,82h-7a6,6 0 0 1 -6,-6v-7" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="54" cy="54" r="21" fill="#fff"/><circle cx="54" cy="54" r="15" fill="#F2B705"/><path fill="#0F3D2E" d="M46.5,61.5c0,-9.5 6.5,-15.5 15.5,-15.5c0,9.5 -6.5,15.5 -15.5,15.5z"/></svg>
-        <h1>NutriLente</h1>
-        <p>Foto, escolhe os alimentos, está registado.</p>
+        <div class="bt">
+          <h1>NutriLente</h1>
+          <p>Foto, escolhe os alimentos, está registado.</p>
+        </div>
       </div>
       <div class="hello"><small id="tabSub"></small><h2 class="tab-h" id="tabH"></h2></div>
       <div class="head-btns">
@@ -953,6 +1029,11 @@ button, .food, .tab, .add-btn, .goal-opt, .chip-btn { position: relative; overfl
 
   <section data-tab="hoje">
     <div class="sec-head"><h2>Refeições</h2><span class="muted" id="mealCount"></span></div>
+    <div class="empty-day" id="emptyDay" hidden>
+      <span class="ed-ic" aria-hidden="true">🍽️</span>
+      <b>Ainda não há refeições registadas</b>
+      <p>Toca no «+» de cada refeição ou na câmara, em baixo, para registar o primeiro prato do dia.</p>
+    </div>
     <div class="meals" id="meals"></div>
   </section>
 
@@ -1041,6 +1122,15 @@ button, .food, .tab, .add-btn, .goal-opt, .chip-btn { position: relative; overfl
       <button type="button" role="radio" class="th-card" data-theme-set="ametista">
         <span class="th-prev" style="background:#120D1F"><i style="background:#1C1530"></i><b style="background:#C084FC"></b><em style="background:#FBBF24"></em></span>
         <span class="th-name">Ametista<small>escuro</small></span>
+      </button>
+      <button type="button" role="radio" class="th-card" data-theme-set="natal">
+        <span class="th-prev" style="background:#FBF5EA"><i style="background:#FFFFFF"></i><b style="background:#1C6B45"></b><em style="background:#D4A017"></em><span class="th-x1">🎄</span></span>
+        <span class="th-name">Natal<small>claro</small></span>
+        <span class="th-xmas">🎄 Época de Natal</span>
+      </button>
+      <button type="button" role="radio" class="th-card" data-theme-set="noite-natal">
+        <span class="th-prev" style="background:#0B1710"><i style="background:#122019"></i><b style="background:#F26A4B"></b><em style="background:#F2B705"></em><span class="th-x1">🎄</span></span>
+        <span class="th-name">Noite de Natal<small>escuro</small></span>
       </button>
     </div>
     <p class="note">«Automático» usa Neve de dia e Meia-noite quando o telemóvel está em modo escuro.</p>
@@ -3543,6 +3633,7 @@ function render() {
   const list = $("#meals");
   const prevKey = shiftKey(S.day, -1), prevMeals = S.meals.filter((m) => m.day === prevKey && Array.isArray(m.items)).sort((a, b) => a.ts - b.ts);
   const prevLbl = dayLabel(prevKey) === "Ontem" ? "ontem" : "o dia anterior";
+  const edBox = $("#emptyDay"); if (edBox) edBox.hidden = meals.length > 0 || prevMeals.length > 0;
   const ICONS = { "Pequeno-almoço": "☕", "Almoço": "🍽️", "Lanche": "🥪", "Jantar": "🍲", "Snack": "🍎", "Suplementação": "💊" };
   list.innerHTML = MEALS.map((name) => {
     const ms = meals.filter((m) => m.meal === name), kc = sum(ms.flatMap((m) => m.items || []), "kcal");
@@ -4994,6 +5085,7 @@ $("#themeSeg").onclick = (e) => {
 };
 if (["light", "dark"].includes(lsGet("ddp.theme", "auto"))) lsSet("ddp.theme", document.documentElement.dataset.theme);
 renderTheme();
+if ([10, 11].includes(new Date().getMonth())) document.documentElement.dataset.xmas = "1";
 // opening: animation, its sound and the spoken greeting
 $("#introOn").checked = lsGet("ddp.intro", true) !== false; $("#introSnd").checked = lsGet("ddp.introSound", true) !== false;
 $("#introOn").onchange = (e) => lsSet("ddp.intro", e.target.checked);
