@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <script>
 // theme before first paint: "auto" follows the phone, "light" / "dark" are the user's choice
-try { var th = JSON.parse(localStorage.getItem("ddp.theme") || '"auto"'); th = { light: "neve", dark: "meia-noite" }[th] || th; if (!/^(auto|neve|areia|lavanda|meia-noite|grafite|oceano|ametista|natal|noite-natal)$/.test(th)) th = "auto"; document.documentElement.dataset.theme = th; } catch (e) { document.documentElement.dataset.theme = "auto"; }
+try { var th = JSON.parse(localStorage.getItem("ddp.theme") || "null"); th = { light: "neve", dark: "meia-noite" }[th] || th; if (!/^(auto|neve|areia|lavanda|meia-noite|grafite|oceano|ametista|natal|noite-natal)$/.test(th)) th = null; if (!th) th = window.matchMedia("(prefers-color-scheme: dark)").matches ? "noite-natal" : "natal"; document.documentElement.dataset.theme = th; } catch (e) { document.documentElement.dataset.theme = "natal"; }
 </script>
 <title>NutriLente</title>
 <style>
@@ -1133,7 +1133,7 @@ html[data-xmas] .th-card[data-theme-set="natal"] .th-xmas { display: inline-flex
         <span class="th-name">Noite de Natal<small>escuro</small></span>
       </button>
     </div>
-    <p class="note">«Automático» usa Neve de dia e Meia-noite quando o telemóvel está em modo escuro.</p>
+    <p class="note">A app abre por defeito no tema de Natal: «Natal» de dia e «Noite de Natal» à noite, consoante o modo do telemóvel. Quem escolher outro tema na grelha acima fica com esse; «Automático» volta a usar Neve e Meia-noite.</p>
     <label class="sw" style="border-top:1px solid var(--line)"><span>Animação ao abrir a app<small>O logótipo animado, cerca de 2,5 segundos</small></span><input type="checkbox" id="introOn"></label>
     <label class="sw"><span>Som da animação</span><input type="checkbox" id="introSnd"></label>
     <label class="sw"><span>Voz de boas-vindas ao abrir<small>Uma frase curta em português de Portugal</small></span><input type="checkbox" id="greetOn"></label>
